@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <title>Chúc Mừng Sinh Nhật! 🎉</title>
+        <link rel="icon" type="image/png" href="img/tulip.png">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap');
+        
+        .birthday-text-container {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10000;
+            text-align: center;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .birthday-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 72px;
+            color: #FFD700;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5),
+                         0 0 20px rgba(255, 215, 0, 0.3),
+                         0 0 30px rgba(255, 215, 0, 0.2);
+            white-space: nowrap;
+            opacity: 0;
+            transform: scale(0.5);
+        }
+
+        .name-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 96px;
+            background: linear-gradient(45deg, #FF69B4, #FFB6C1, #FFC0CB);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 15px rgba(255, 105, 180, 0.5);
+            opacity: 0;
+            transform: scale(0.5);
+            margin-top: 20px;
+        }
+
+        @keyframes textPopIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.5) translateY(20px);
+            }
+            70% {
+                opacity: 1;
+                transform: scale(1.1) translateY(-10px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        @keyframes sparkle {
+            0%, 100% {
+                text-shadow: 0 0 10px rgba(255, 215, 0, 0.5),
+                            0 0 20px rgba(255, 215, 0, 0.3),
+                            0 0 30px rgba(255, 215, 0, 0.2);
+            }
+            50% {
+                text-shadow: 0 0 20px rgba(255, 215, 0, 0.8),
+                            0 0 30px rgba(255, 215, 0, 0.6),
+                            0 0 40px rgba(255, 215, 0, 0.4);
+            }
+        }
+
+        .show-birthday-text .birthday-text-container {
+            opacity: 1;
+        }
+
+        .show-birthday-text .birthday-text {
+            animation: textPopIn 1s forwards, sparkle 2s infinite 1s;
+        }
+
+        .show-birthday-text .name-text {
+            animation: textPopIn 1s forwards 0.5s;
+        }
+
+        .firework-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            display: none;
+            background: rgba(0, 0, 0, 0.7);
+        }
+
+        .firework {
+            position: absolute;
+            transform-origin: center;
+        }
+
+        .firework-particle {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            transform-origin: center;
+            animation: firework-explode 1.5s ease-out forwards;
+        }
+
+        @keyframes firework-explode {
+            0% {
+                transform: translate(0) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--tx), var(--ty)) scale(0);
+                opacity: 0;
+            }
+        }
+
+        .firework-trail {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: gold;
+            border-radius: 50%;
+            animation: firework-launch 0.8s ease-out forwards;
+        }
+
+        @keyframes firework-launch {
+            0% {
+                transform: translateY(100vh);
+                opacity: 1;
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(var(--launch-height));
+                opacity: 0;
+            }
+        }
+
+        .firework-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            opacity: 0;
+            transition: opacity 1s ease;
+            pointer-events: none;
+            z-index: 9998;
+        }
+
+        .celebration-active .firework-container {
+            display: block;
+        }
+
+        .celebration-active .firework-overlay {
+            opacity: 1;
+        }
+    </style>
+    <!-- Background Music Script -->
+    <script>
+        function toggleMusic() {
+            var music = document.getElementById('bgMusic');
+            var toggle = document.getElementById('musicToggle');
+            if (music.paused) {
+                music.play();
+                toggle.textContent = '🔊';
+            } else {
+                music.pause();
+                toggle.textContent = '🔈';
+            }
+        }
+        
+        // Auto play music when page loads
+        window.onload = function() {
+            var music = document.getElementById('bgMusic');
+            music.volume = 0.5; // Set volume to 50%
+            music.play().catch(function(error) {
+                console.log("Audio autoplay failed due to browser policy:", error);
+            });
+        }
+    </script>
+    
+    <!-- Background Music Script -->
+    <script>
+        function toggleMusic() {
+            var music = document.getElementById('bgMusic');
+            var toggle = document.getElementById('musicToggle');
+            if (music.paused) {
+                music.play();
+                toggle.textContent = '🔊';
+            } else {
+                music.pause();
+                toggle.textContent = '🔈';
+            }
+        }
+        
+        // Auto play music when page loads
+        window.onload = function() {
+            var music = document.getElementById('bgMusic');
+            music.volume = 0.5; // Set volume to 50%
+            music.play().catch(function(error) {
+                console.log("Audio autoplay failed due to browser policy:", error);
+            });
+        }
+    </script>
+    <!-- Background Music -->
+    <audio id="bgMusic" loop autoplay>
+        <source src="happybirthday.mp3" type="audio/mp3">
+        Your browser does not support the audio element.
+    </audio>
+</head>
+<body>
+    <!-- Birthday Text Container -->
+    <div class="birthday-text-container" id="birthdayText">
+        <div class="birthday-text">Happy Birthday</div>
+        <div class="name-text">Thanh Hoa
+            17/09/2003
+        </div>
+    </div>
+
+    <!-- Fireworks Container -->
+    <div class="firework-container" id="fireworkContainer"></div>
+    <div class="firework-overlay" id="fireworkOverlay"></div>
+    
+    <!-- Floating name balloons -->
+    <div class="balloon-container">
+        <div class="balloon">T</div>
+        <div class="balloon">H</div>
+        <div class="balloon">A</div>
+        <div class="balloon">N</div>
+        <div class="balloon">H</div>
+        <div class="balloon">H</div>
+        <div class="balloon">O</div>
+        <div class="balloon">A</div>
+    </div>
+    
+    <!-- Background Music -->
+    <audio id="bgMusic" loop>
+        <source src="https://cdn.pixabay.com/download/audio/2022/11/17/audio_c44e40d61f.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <!-- Audio Controls -->
+    <div class="audio-controls">
+        <button onclick="toggleMusic()" id="musicToggle">🔊</button>
+    </div>
+
+    <!-- Particles Background -->
+    <div class="particles" id="particles"></div>
+    
+    <!-- Confetti -->
+    <div class="confetti" id="confetti"></div>
+    
+    <!-- Hearts -->
+    <div class="hearts" id="hearts"></div>
+
+    <div class="container">
+        <h1 class="title">🎂 Chúc Mừng Sinh Nhật! 🎉</h1>
+        
+        <div class="birthday-card">
+            <!-- Balloons -->
+            <div class="balloons">
+                <div class="balloon balloon1"></div>
+                <div class="balloon balloon2"></div>
+                <div class="balloon balloon3"></div>
+            </div>
+
+            <div class="message">
+                Chúc
+                <div class="name">Thanh Hoa</div>
+                có một ngày sinh nhật thật ý nghĩa và hạnh phúc! 💖
+                <br><br>
+                Mong rằng tuổi mới sẽ mang đến cho bạn nhiều niềm vui, thành công và những điều tuyệt vời nhất! ✨
+            </div>
+
+            <!-- Birthday Cake -->
+            <div class="cake-container">
+                <div class="cake">
+                    <div class="cake-layer layer1"></div>
+                    <div class="cake-layer layer2"></div>
+                    <div class="cake-layer layer3"></div>
+                    <div class="candle candle1"><div class="flame"></div></div>
+                    <div class="candle candle2"><div class="flame"></div></div>
+                    <div class="candle candle3"><div class="flame"></div></div>
+                </div>
+            </div>
+
+            <button class="celebration-btn" onclick="celebrate()">
+                🎉 Bắt đầu tiệc sinh nhật! 🎉
+            </button>
+        </div>
+    </div>
+    <script src="js/particles.min.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        function createFirework(x, y) {
+            const colors = [
+                '#ff6b81', '#ff4757', '#ffd3d9', // Pink shades
+                '#7bed9f', '#70a1ff', '#5352ed', // Blue and green
+                '#fffa65', '#ff7f50', '#ffd32a'  // Yellow and orange
+            ];
+
+            const container = document.getElementById('fireworkContainer');
+            const firework = document.createElement('div');
+            firework.className = 'firework';
+            firework.style.left = x + 'px';
+            firework.style.top = y + 'px';
+
+            // Create trail effect
+            const trail = document.createElement('div');
+            trail.className = 'firework-trail';
+            trail.style.left = x + 'px';
+            trail.style.setProperty('--launch-height', `${y}px`);
+            container.appendChild(trail);
+
+            // Remove trail after animation
+            setTimeout(() => trail.remove(), 800);
+
+            // Create explosion particles
+            for (let i = 0; i < 36; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'firework-particle';
+                
+                // Random color from palette
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                particle.style.background = color;
+                particle.style.boxShadow = `0 0 4px ${color}`;
+
+                // Calculate particle trajectory
+                const angle = (i * 10) * Math.PI / 180;
+                const velocity = 50 + Math.random() * 50;
+                const tx = Math.cos(angle) * velocity;
+                const ty = Math.sin(angle) * velocity;
+                
+                particle.style.setProperty('--tx', `${tx}px`);
+                particle.style.setProperty('--ty', `${ty}px`);
+                
+                firework.appendChild(particle);
+            }
+
+            container.appendChild(firework);
+            setTimeout(() => firework.remove(), 1500);
+        }
+
+        function startFireworkShow() {
+            document.body.classList.add('celebration-active');
+            let startTime = Date.now();
+            const duration = 10000; // 10 seconds
+
+            function launchFirework() {
+                if (Date.now() - startTime >= duration) {
+                    // Hiển thị text Happy Birthday
+                    document.body.classList.add('show-birthday-text');
+                    
+                    // Đợi animation text hoàn thành (2 giây) rồi chuyển trang
+                    setTimeout(() => {
+                        // Fade out toàn bộ
+                        document.body.style.transition = 'opacity 1s ease';
+                        document.body.style.opacity = '0';
+                        
+                        // Chuyển trang sau khi fade out
+                        setTimeout(() => {
+                            window.location.href = 'gallery.html';
+                        }, 1000);
+                    }, 3000);
+                    return;
+                }
+
+                const x = Math.random() * window.innerWidth;
+                const y = window.innerHeight * (0.2 + Math.random() * 0.5);
+                createFirework(x, y);
+
+                // Schedule next firework
+                setTimeout(launchFirework, Math.random() * 300 + 100);
+            }
+
+            // Start launching fireworks
+            launchFirework();
+        }
+
+        // Update celebrate function
+        function celebrate() {
+            startFireworkShow();
+        }
+    </script>
+</body>
+</html>
